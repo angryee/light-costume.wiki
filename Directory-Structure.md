@@ -15,4 +15,7 @@ The project uses the following directory structure:
 
 [/Components/uC_Board/Layout/Netlist/streetlight.net](https://github.com/angryee/light-costume/blob/master/Components/uC_Board/Layout/Netlist/streetlight.net) - PADS-PCB-formatted netlist of project main board. Imported by FreePCB to help generate layout project file.
 
+[/Components/uC_Board/Layout/CAM/](https://github.com/angryee/light-costume/blob/master/Components/uC_Board/Layout/CAM/) - Directory containing Gerber files for main board layout.  These files can be sent to a board house for manufacture.  They are generated from the layout project file.  The only layers utilized in this design are top copper and top silk.
+
+
          
