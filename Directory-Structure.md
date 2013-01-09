@@ -3,6 +3,7 @@
 The project uses the following directory structure:
 
 / - The root of the project
+
 /ExtRef/      - Datasheets for all electronic components are stored here.
 
 [/Components/](https://github.com/angryee/light-costume/tree/master/Components)  - Design files for various components (eg a PCB, firmware, etc)
