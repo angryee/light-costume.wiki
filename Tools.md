@@ -67,6 +67,8 @@ You'll have to manually remove each library that's in the dialog - yep, one at a
 
 Now you can start adding the libraries in your My Documents\TinyCAD Libraries folder:
 
+![Adding libraries](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%5D_2013-01-19_11-32-11.png)
+
 And continue until you've added all of them or as many of them as you want.
 
 ### Parts Development
@@ -81,10 +83,11 @@ You can attempt an organization like that but I would recommend just using a sin
 
 In TinyCAD open up the _Libraries_ dialog and click on _New_:
 
-
+![create new library](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%5D_2013-01-19_11-49-23.png)
 
 You'll be prompted to enter a name and location for your personal library.  Call it whatever you like and put it in the same directory as the other library files:
 
+![New LIbrary](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%5D_2013-01-19_11-51-12.png)
 
 Now your library shows up in the list of libraries in TinyCAD.  
 
@@ -92,10 +95,15 @@ Now your library shows up in the list of libraries in TinyCAD.
 
 Select your new library and click on the _Edit_ button:
 
+[https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%5D_2013-01-19_11-56-25.png](edit library)
+
 This will bring up a largely blank screen - your library is empty.  Right-click on the blank space and select _New Symbol_ in the menu:
 
+![New symbol](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BDUsersAdministratorMy%20DocumentsTinyCAD%20Librariespersonal%5D_2013-01-19_11-59-51.png)
 
 A drawing canvas will come up.  This is where you will draw the part. Before you start some settings have to be changed to save grief later on in the process.  On the menu bar select _Options->Settings_:
+
+![Settings](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BSymbol%20-%20New%20symbol%5D_2013-01-19_12-01-46.png)
 
 The _Settings_ dialog will open.  The settings we're interested in are:
 
@@ -105,6 +113,7 @@ The _Settings_ dialog will open.  The settings we're interested in are:
 
 Here is what the dialog should look like before you hit _OK_:
 
+![Correct settings](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BSymbol%20-%20New%20symbol%5D_2013-01-19_12-04-47.png)
 
 These grid settings will help ensure that the pins on the symbol you generate end up on the grid when you use them in a design.  **This is a very important step!**  You'll be terribly frustrated if you don't do this!
 
