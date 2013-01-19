@@ -44,4 +44,14 @@ If you click on that link it will download the whole repository containing the T
 
 This directory contains many .TCLib files.  Create a new directory under My Documents - call it something like TinyCAD Libraries.  Copy all of the .TCLib files there.
 
-Now you need to add all of the libraries
+Now you need to add all of these new libraries to TinyCAD and remove the old ones.  Start up TinyCAD and you should see a screen like this:
+
+![Initial TinyCAD screen](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/Editing%20Tools%20%C2%B7%20angryeelight-costume%20Wiki%20-%20Google%20Chrome_2013-01-19_10-57-32.png)
+
+The mouse pointer is centered on the _Libraries_ button - click it to open this dialog:
+
+![Library dialog](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%5D_2013-01-19_10-57-47.png)
+
+You'll have to manually remove each library that's in the dialog - yep, one at a time.  Select, then _Remove_, then select, then _Remove_.  Do this until the whole library dialog is empty:
+
+![Empty library dialog](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%5D_2013-01-19_10-58-36.png)
