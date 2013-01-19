@@ -120,7 +120,7 @@ The most attention in this tutorial will be paid to the pins.  The other graphic
 
 The part that I will create in this tutorial is the LM7805 TO-220 Package 5V Voltage Regulator.  The first place to start [the datasheet](https://github.com/angryee/light-costume/blob/master/ExtRef/LM7805.pdf?raw=true).  The datasheet will provide you an example symbol and the pinouts _for the package you intend to use_. It is very important to use the correct pinout! Datasheets often cover multiple packages for the same part.  For example, note the differences in pinouts for the various packages of the ATMega328P:
 
-![atmega328 confusion](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/ATMega328%20-%20doc8271.pdf%20(SECURED)%20-%20Foxit%20Reader_2013-01-19_12-31-28.png)
+![atmega328 confusion](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/atmega328_confusion.png)
 
 A lot of packages look the same! It's easy to get confused between an SSOP package and a PDIP package on a datasheet, so don't get fooled.  
 
