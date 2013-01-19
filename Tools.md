@@ -34,6 +34,8 @@ The actual installation takes almost no time on my computer.  Then it asks if yo
 
 ![Installation Complete](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TC%20Install%204.png)
 
+### Library Installation
+
 You can start to use TinyCAD with the default libraries or you can download the latest version of the libraries that I use.  TinyCAD by default ships with a rather old set of disorganized libraries combined with a new set of more organized libraries.  Ideally they would choose one or the other but such is life.  The newer, more organized set of libraries can be downloaded by themselves from Github:
 
 **[Alternate TinyCAD Libraries](https://github.com/sfriederichs/TinyCAD-Libraries/archive/master.zip)**
@@ -55,3 +57,23 @@ The mouse pointer is centered on the _Libraries_ button - click it to open this 
 You'll have to manually remove each library that's in the dialog - yep, one at a time.  Select, then _Remove_, then select, then _Remove_.  Do this until the whole library dialog is empty:
 
 ![Empty library dialog](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%5D_2013-01-19_10-58-36.png)
+
+Now you can start adding the libraries in your My Documents\TinyCAD Libraries folder:
+
+And continue until you've added all of them or as many of them as you want.
+
+### Parts Development
+
+More often than not you'll find that a part you need doesn't exist in the libraries.  This is regrettable but normal - even if you have a 'real' engineering job you'll find that this is often the case.  Drawing your own symbols is a necessary part of schematic capture.  
+
+You should in general add all new symbols to one library - your personal library.  Alternatively you can try to organize all of symbols into logical groups.  For example in the alternate TinyCAD libraries discussed above the library organization falls into a Type/Group/Part organization.  For example the _sm_IC_Transceivers.TCLib_ is Surface Mount (sm) / Integrated Circuit (IC) / Transceivers, _gen_Passives.TCLib_ is Generic (gen) / Passives. This is the group for passive devices like resistors and capacitors and inductors that are not specifically through hole or surface-mount parts - just schematic symbols. 
+
+You can attempt an organization like that but I would recommend just using a single library for all of the parts you generate - until it becomes too large and difficult to organize.
+
+In TinyCAD open up the _Libraries_ dialog and click on _New_:
+
+
+
+You'll be prompted to enter a name and location for your personal library.  Call it whatever you like and put it in the same directory as the other library files:
+
+
