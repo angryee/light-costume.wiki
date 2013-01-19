@@ -136,17 +136,19 @@ It's nothing fancy but it will do - let's reproduce it in TinyCAD.
 
 At this point we're still on the canvas screen where we can start drawing.  Since we're just going to reproduce the datasheet, let's start by adding in the 'LM7805' text that will go in the symbol. Click on the text icon on the toolbar:
 
-
+![text icon](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BSymbol%20-%20New%20symbol%20%5D_2013-01-19_13-04-48.png)
 
 The text toolbox comes up.  Type 'LM7805' into it:
 
+![lm7805 text](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BSymbol%20-%20New%20symbol%20%5D_2013-01-19_13-05-07.png)
 
 Then click the mouse somewhere in the canvas to place the text.  Next we need to draw a box around the text, so click the rectangle button from the toolbar:
 
+![rectangle button](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BSymbol%20-%20New%20symbol%20%5D_2013-01-19_13-08-22.png)
 
 And draw an appropriately-sized rectangle around the text:
 
-
+![rectangle box](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BSymbol%20-%20New%20symbol%20%5D_2013-01-19_13-09-03.png)
 
 Now it's time for the pins.  From the datasheet, the pinout was:
 
@@ -156,9 +158,11 @@ Now it's time for the pins.  From the datasheet, the pinout was:
 
 Start by clicking the pin button on the toolbar:
 
+![pin button](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BSymbol%20-%20New%20symbol%20%5D_2013-01-19_13-10-29.png)
 
 This brings up the pin toolbox where we'll put in the information for pin 1:
 
+![pin dialog](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BSymbol%20-%20LM7805_TO-220%5D_2013-01-19_13-46-37.png)
 
 There are a lot of options here and this is one of the important steps, so I'll go through the options and their significance in order of importance:
 
@@ -173,9 +177,13 @@ There are a lot of options here and this is one of the important steps, so I'll 
 
 Using the pinout from the datasheet I added all three pins as they were shown in the datasheet.  All were 30 length and Passive typed pins.  I had to increase the size of the rectangle to accommodate the text for the pin names and it ended up looking like this:
 
+![finished symbol](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BSymbol%20-%20New%20symbol%20%5D_2013-01-19_13-41-13.png)
 
+Now we're done! Go to the menu bar and select _File->Close_:
 
-Now we're done! Go to the menu bar and select _File->Close_.  This will force a save and bring up the save dialog:
+![file->close](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BSymbol%20-%20LM7805_TO-220%5D_2013-01-19_13-44-06.png)
+
+This will force a save and bring up the save dialog:
 
 
 This dialog has several important parts:
@@ -187,11 +195,11 @@ This dialog has several important parts:
 
 This is the completed dialog for the LM7805 with me ready to _Store_ the part in the library:
 
-
+![Component parameters filled out](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BSymbol%20-%20LM7805_TO-220%5D_2013-01-19_13-43-54.png)
 
 When the dialog clears you'll see your library is no longer empty:
 
-
+![new library components](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BDUsersAdministratorMy%20DocumentsTinyCAD%20Librariespersonal%5D_2013-01-19_13-44-15.png)
 
 You've just made your first part!
 
