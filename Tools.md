@@ -9,6 +9,8 @@ Yes, I am going to document _every single tool_ I use.  It was hard enough to ta
 
 ## Schematic Capture - TinyCAD
 
+### Downloads
+
 **[TinyCAD Latest Version Download Page](http://sourceforge.net/projects/tinycad/files/latest/download)**
 
 **[Alternate TinyCAD Libraries](https://github.com/sfriederichs/TinyCAD-Libraries/archive/master.zip)**
@@ -95,7 +97,7 @@ Now your library shows up in the list of libraries in TinyCAD.
 
 Select your new library and click on the _Edit_ button:
 
-[https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%5D_2013-01-19_11-56-25.png](edit library)
+![library edit](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%5D_2013-01-19_11-56-25.png)
 
 This will bring up a largely blank screen - your library is empty.  Right-click on the blank space and select _New Symbol_ in the menu:
 
@@ -117,5 +119,10 @@ Here is what the dialog should look like before you hit _OK_:
 
 These grid settings will help ensure that the pins on the symbol you generate end up on the grid when you use them in a design.  **This is a very important step!**  You'll be terribly frustrated if you don't do this!
 
+Now you can start drawing your part.  There are three types of things you can have on the canvas when generating a part:
 
+* Polygons/Lines - These are what you use to draw the part.  TinyCAD supports arcs, circles, rectangles and generic closed polygons. Polygons can be filled with a variety of colors or patterns for flavor. Both polygons, lines and arcs allow line width, color and pattern can also be customized.  
+* Text - Generic text with support for multiple fonts, styles (bold, italics, etc.), sizes and text directions
+* Pins - Pins are the most important aspect of generating a part because they are used in the netlists which dictate board layout and SPICE models among other things.
 
+The most attention in this tutorial will be paid to the pins.  The other graphical options can improve the visual aspects of the part but if the pins are wrong that isn't worth very much. Feel free to investigate the myriad graphical options on your own with the knowledge that the worst you can do is make the part uglier.
