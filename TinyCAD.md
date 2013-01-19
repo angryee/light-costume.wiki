@@ -133,3 +133,40 @@ And later in the document they show several circuits which include a schematic s
 ![7805 circuit](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/LM7805.pdf%20-%20Foxit%20Reader_2013-01-19_12-38-00.png)
 
 It's nothing fancy but it will do - let's reproduce it in TinyCAD.
+
+At this point we're still on the canvas screen where we can start drawing.  Since we're just going to reproduce the datasheet, let's start by adding in the 'LM7805' text that will go in the symbol. Click on the text icon on the toolbar:
+
+
+The text toolbox comes up.  Type 'LM7805' into it:
+
+
+Then click the mouse somewhere in the canvas to place the text.  Next we need to draw a box around the text, so click the rectangle button from the toolbar:
+
+
+And draw an appropriately-sized rectangle around the text:
+
+
+
+Now it's time for the pins.  From the datasheet, the pinout was:
+
+1. Vin/Input Voltage
+2. Gnd/Ground
+3. Vout/Output Voltage
+
+Start by clicking the pin button on the toolbar:
+
+
+This brings up the pin toolbox where we'll put in the information for pin 1:
+
+
+There are a lot of options here and this is one of the important steps, so I'll go through the options and their significance in order of importance:
+
+* Number - This is the **most** important!  If this isn't correct then your board layout may suffer. I've had to deal with mis-numbered pins which caused my layouts to be incorrect.  This mean a whole board was essentially worthless.  Bottom line: do not screw up your pin numbers!
+* Name - Important to help you keep everything straight.  If you accidentally switch two pin names you'll be very confused.
+* Up/Down/Left/Right 
+* Electrical - This information is used by TinyCAD to perform Design Rule Checks.  While it is not strictly necessary to use this field the DRC is actually rather useful.  Most of the options here are used for digital circuits: Input, Output, Tristate and Input/Output are only useful for digital circuits.  Passive is useful for analog/passive components such as resistors and capacitors and power pins on digital ICs, but also for things like the LM7805 which has pins that don't really fit into any other category. Open Collector is useful for ICs that have open collector outputs like the ULN2803.  No Connect could be used anywhere - many ICs specify No Connect for some pins. As always, consult your part's datasheet for specifics.
+* Shape - This is mainly a beautification tool.  Some pins (clock pins for example) have an alternate pin style drawn in the datasheet.  It's nice to copy this and TinyCAD has a large selection of styles to mimic the styles shown in datasheets.
+
+
+
+
