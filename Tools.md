@@ -6,6 +6,19 @@ Yes, I am going to document _every single tool_ I use.  It was hard enough to ta
 
 **[Greenshot Download](http://sourceforge.net/projects/greenshot/files/latest/download)**
 
+## Linux-Like Environment - Cygwin
+
+## Build/Tool Automation - Make
+
+## Configuration Management - Git/GitHub
+
+### Signing up for Github
+
+#### Generating an RSA key
+
+
+
+
 
 ## Schematic Capture - TinyCAD
 
