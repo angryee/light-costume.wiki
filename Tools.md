@@ -1,5 +1,12 @@
 On this page I will list and discuss the tools that I used to create this project.  
 
+## Screen Shot Tool - Greenshot
+
+Yes, I am going to document _every single tool_ I use.  It was hard enough to take all of these screenshots to document everything and Greenshot made it easier.  If you need to do Windows screenshots it's a great program.
+
+**[Greenshot Download](http://sourceforge.net/projects/greenshot/files/latest/download)**
+
+
 ## Schematic Capture - TinyCAD
 
 **[TinyCAD Latest Version Download Page](http://sourceforge.net/projects/tinycad/files/latest/download)**
@@ -66,6 +73,8 @@ And continue until you've added all of them or as many of them as you want.
 
 More often than not you'll find that a part you need doesn't exist in the libraries.  This is regrettable but normal - even if you have a 'real' engineering job you'll find that this is often the case.  Drawing your own symbols is a necessary part of schematic capture.  
 
+#### Library Generation
+
 You should in general add all new symbols to one library - your personal library.  Alternatively you can try to organize all of symbols into logical groups.  For example in the alternate TinyCAD libraries discussed above the library organization falls into a Type/Group/Part organization.  For example the _sm_IC_Transceivers.TCLib_ is Surface Mount (sm) / Integrated Circuit (IC) / Transceivers, _gen_Passives.TCLib_ is Generic (gen) / Passives. This is the group for passive devices like resistors and capacitors and inductors that are not specifically through hole or surface-mount parts - just schematic symbols. 
 
 You can attempt an organization like that but I would recommend just using a single library for all of the parts you generate - until it becomes too large and difficult to organize.
@@ -75,5 +84,29 @@ In TinyCAD open up the _Libraries_ dialog and click on _New_:
 
 
 You'll be prompted to enter a name and location for your personal library.  Call it whatever you like and put it in the same directory as the other library files:
+
+
+Now your library shows up in the list of libraries in TinyCAD.  
+
+#### New Part Generation
+
+Select your new library and click on the _Edit_ button:
+
+This will bring up a largely blank screen - your library is empty.  Right-click on the blank space and select _New Symbol_ in the menu:
+
+
+A drawing canvas will come up.  This is where you will draw the part. Before you start some settings have to be changed to save grief later on in the process.  On the menu bar select _Options->Settings_:
+
+The _Settings_ dialog will open.  The settings we're interested in are:
+
+* Show the Grid: On
+* Snap to Grid: On
+* Grid Spacing: Fine
+
+Here is what the dialog should look like before you hit _OK_:
+
+
+These grid settings will help ensure that the pins on the symbol you generate end up on the grid when you use them in a design.  **This is a very important step!**  You'll be terribly frustrated if you don't do this!
+
 
 
