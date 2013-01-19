@@ -2,4 +2,18 @@ On this page I will list and discuss the tools that I used to create this projec
 
 ## Schematic Capture - TinyCAD
 
-Here I do solemnly swear to put a nice guide on installing TinyCAD on a typical Windows PC and further to have a list of typically-encountered problems that people have alerted me to so that lessons learned by some may be shared by all.  
+TinyCAD is my preferred schematic capture program.  This is entirely a personal preference and doesn't match the preferences as a whole of the 'Maker' community, professional engineers or sane people.  That being said I have a process that allows me to make things and TinyCAD is a part of it.  If you want to make things like I do then follow these steps to get on your way.
+
+### Installation
+
+TinyCAD is hosted on SourceForge so it's always easy to get the latest version:
+
+**[TinyCAD Latest Version Download Page](http://sourceforge.net/projects/tinycad/files/latest/download)**
+
+**Note to Windows Vista users and above**: As of December 2009 (and for reference I'm writing this in January 2013 so it may be fixed - I have no Vista or above to test it out) TinyCAD had [issues](http://uk.groups.yahoo.com/group/tinycad/message/1743) regarding new user permissions when running as a User rather than Administrator in Windows Vista and above. This is mainly due to the location in which TinyCAD by default chooses to store its library files.  If you follow this guide you will download a different set of libraries and install them to a different location in a directory where Users have the correct permissions.  If you don't download these libraries please move the TinyCAD default libraries from the Program Files\TinyCAD\library to a location under My Documnets or another folder a User will have full permissions to.
+
+**Note to Windows 8 users**: As of December 2012 there was an [issue](http://uk.groups.yahoo.com/group/tinycad/message/3225) with TinyCAD version 2.80.05 build 619 on Windows 8 where users would be unable to open and save files except by dragging the files onto the TinyCAD application and using _Save As_ instead of _Save_.  As far as I know these issues may be ongoing and Windows 8 is not the best operating system on which to run TinyCAD.
+
+The installer is self-extracting and will pretty much install itself once you run it.  You'll get several screens:
+
+![Initial Screen, click 'Next'](https://github.com/angryee/light-costume/blob/master/Wiki_Resources/TC%20Install%201.png)
