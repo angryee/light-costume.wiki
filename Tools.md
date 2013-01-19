@@ -2,6 +2,10 @@ On this page I will list and discuss the tools that I used to create this projec
 
 ## Schematic Capture - TinyCAD
 
+**[TinyCAD Latest Version Download Page](http://sourceforge.net/projects/tinycad/files/latest/download)**
+
+**[Alternate TinyCAD Libraries](https://github.com/sfriederichs/TinyCAD-Libraries/archive/master.zip)**
+
 TinyCAD is my preferred schematic capture program.  This is entirely a personal preference and doesn't match the preferences as a whole of the 'Maker' community, professional engineers or sane people.  That being said I have a process that allows me to make things and TinyCAD is a part of it.  If you want to make things like I do then follow these steps to get on your way.
 
 ### Installation
@@ -16,4 +20,28 @@ TinyCAD is hosted on SourceForge so it's always easy to get the latest version:
 
 The installer is self-extracting and will pretty much install itself once you run it.  You'll get several screens:
 
-![Initial Screen, click 'Next'](https://github.com/angryee/light-costume/blob/master/Wiki_Resources/TC%20Install%201.png)
+![Initial Screen, click 'Next'](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TC%20Install%201.png)
+
+Clicking _Next_ will take you to this screen where you agree to the license (GPL v2 I believe):
+
+![GPL v2 License](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TC%20Install%202.png)
+
+Then all you have to do is select the installation directory - the default should be fine but read the note above if you have any Windows above XP.
+
+![Installation location](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TC%20Install%203.png)
+
+The actual installation takes almost no time on my computer.  Then it asks if you want to run TinyCAD:
+
+![Installation Complete](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TC%20Install%204.png)
+
+You can start to use TinyCAD with the default libraries or you can download the latest version of the libraries that I use.  TinyCAD by default ships with a rather old set of disorganized libraries combined with a new set of more organized libraries.  Ideally they would choose one or the other but such is life.  The newer, more organized set of libraries can be downloaded by themselves from Github:
+
+**[Alternate TinyCAD Libraries](https://github.com/sfriederichs/TinyCAD-Libraries/archive/master.zip)**
+
+I prefer to download this set of libraries and use only them, but it's a matter of preference.  Most people rely on making their own symbols anyhow.
+
+If you click on that link it will download the whole repository containing the TinyCAD libraries.  The actual libraries are stored in a subdirectory of the ZIP file: \Libraries\TCLib
+
+This directory contains many .TCLib files.  Create a new directory under My Documents - call it something like TinyCAD Libraries.  Copy all of the .TCLib files there.
+
+Now you need to add all of the libraries
