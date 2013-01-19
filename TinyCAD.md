@@ -137,6 +137,7 @@ It's nothing fancy but it will do - let's reproduce it in TinyCAD.
 At this point we're still on the canvas screen where we can start drawing.  Since we're just going to reproduce the datasheet, let's start by adding in the 'LM7805' text that will go in the symbol. Click on the text icon on the toolbar:
 
 
+
 The text toolbox comes up.  Type 'LM7805' into it:
 
 
@@ -163,10 +164,36 @@ There are a lot of options here and this is one of the important steps, so I'll 
 
 * Number - This is the **most** important!  If this isn't correct then your board layout may suffer. I've had to deal with mis-numbered pins which caused my layouts to be incorrect.  This mean a whole board was essentially worthless.  Bottom line: do not screw up your pin numbers!
 * Name - Important to help you keep everything straight.  If you accidentally switch two pin names you'll be very confused.
-* Up/Down/Left/Right 
+* Up/Down/Left/Right - You want to get this right so that your pin is facing the correct direction.  The rule of thumb is that the wire connection point faces the _opposite_ of the chosen direction.  So if you select Up the connection point for the pin will be on the bottom of the pin, Left means the connection point is on the right, etc.
 * Electrical - This information is used by TinyCAD to perform Design Rule Checks.  While it is not strictly necessary to use this field the DRC is actually rather useful.  Most of the options here are used for digital circuits: Input, Output, Tristate and Input/Output are only useful for digital circuits.  Passive is useful for analog/passive components such as resistors and capacitors and power pins on digital ICs, but also for things like the LM7805 which has pins that don't really fit into any other category. Open Collector is useful for ICs that have open collector outputs like the ULN2803.  No Connect could be used anywhere - many ICs specify No Connect for some pins. As always, consult your part's datasheet for specifics.
 * Shape - This is mainly a beautification tool.  Some pins (clock pins for example) have an alternate pin style drawn in the datasheet.  It's nice to copy this and TinyCAD has a large selection of styles to mimic the styles shown in datasheets.
+* Length - Largely a style decision but take not that some oddball lengths can cause pins to not sit on the grid and will prevent you from connecting to the part.  I usually go with 15 or 30.  
+* Centre pin name - You can do this if you want.  I prefer pin names inside the symbol so I leave it unchecked.
+* Number pos - This only moves the position of the text which indicates the pin number.  Move it if you want.
 
+Using the pinout from the datasheet I added all three pins as they were shown in the datasheet.  All were 30 length and Passive typed pins.  I had to increase the size of the rectangle to accommodate the text for the pin names and it ended up looking like this:
+
+
+
+Now we're done! Go to the menu bar and select _File->Close_.  This will force a save and bring up the save dialog:
+
+
+This dialog has several important parts:
+
+* Description - Definitely put something here.  I like to put the description of what the part does and its package in case I have multiple package types for this part.
+* Reference - You can set this to any number of this - U? is somewhat generic.  Usually resistors will be R?, capacitors are C?, etc.  Make sure to include ? - this gets replaced by the reference designation number for a specific instance of this part.
+* Name - I like it to include the part name and package
+* Package - This is a necessary parameter to set but it's difficult to say what it should be.  It is dependent on your board layout tool. The package you put here has to be understood and supported by your board layout tool.  I'll discuss this more when I write the guide for FreePCB.  In general, put the package name in here if you don't know.
+
+This is the completed dialog for the LM7805 with me ready to _Store_ the part in the library:
+
+
+
+When the dialog clears you'll see your library is no longer empty:
+
+
+
+You've just made your first part!
 
 
 
