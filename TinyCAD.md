@@ -183,8 +183,7 @@ Now we're done! Go to the menu bar and select _File->Close_:
 
 ![file->close](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BSymbol%20-%20LM7805_TO-220%5D_2013-01-19_13-44-06.png)
 
-This will force a save and bring up the save dialog:
-
+This will force a save and bring up the save dialog which you can see below.
 
 This dialog has several important parts:
 
@@ -192,6 +191,8 @@ This dialog has several important parts:
 * Reference - You can set this to any number of this - U? is somewhat generic.  Usually resistors will be R?, capacitors are C?, etc.  Make sure to include ? - this gets replaced by the reference designation number for a specific instance of this part.
 * Name - I like it to include the part name and package
 * Package - This is a necessary parameter to set but it's difficult to say what it should be.  It is dependent on your board layout tool. The package you put here has to be understood and supported by your board layout tool.  I'll discuss this more when I write the guide for FreePCB.  In general, put the package name in here if you don't know.
+
+You can also add as many parameters as you like.  I tend to add things like Digi-Key part number, price per unit, electrical characteristics and so forth. Two important parameters to add for some components (such as capacitors and resistors) are Value and Tolerance.
 
 This is the completed dialog for the LM7805 with me ready to _Store_ the part in the library:
 
