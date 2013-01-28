@@ -238,3 +238,50 @@ A blank canvas will appear where we can place all of our parts.  Open up the _co
 With everything placed on the canvas it should look roughly like this:
 
 ![circuit laid out](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-27_19-52-23.png)
+
+Now you have to draw the connections between the components as they are in the circuit.  Click the _Wire_ button on the toolbar:
+
+
+Then, move the cursor to a pin and notice the connection bubble show:
+
+Click on the pin and it will start a wire (also called a net) - connect it to the input of the 7805:
+
+
+Then add the rest of the connections.  It will look like this in the end:
+
+
+Now I'm going to add power connections. The power connections allow you to connect different nets together by adding the power connection to the net.  The ground symbol is an example - every ground is tied together.  This goes strictly by name - all nets connected to a _GND_ power connection will be considered to be connected for the purposes of the schematic.  Also, they make the schematic look cool.  Click on the _Power_ icon in the toolbar:
+
+
+This brings up the _Power_ dialog where you can choose for power symbols:
+
+I use the following symbols:
+
+* GND - Arrow/Down
+* 5V - Top/Bar
+* Vin - Top/Bar
+
+The end result looks like this:
+
+The next step is to put values on the capacitors and resistors.  Click on the left-most capacitor - the _Properties_ dialog shows up:
+
+
+Edit the _Value_ field to a value of '.33u' - 33 micro-farads - and set the _Show?_ tag to 'True' so that the value will show up on the schematic - the _Properties_ window looks like this afterwards:
+
+
+When the _Value_ field is eset to visible it pops up a bit far away from the capacitor, so I move it:
+
+
+Then I repeat the process for the other capacitor.  As for the resistor value I just chose a value of 1K.  This will give the LED a few mA of current which should at least light it up but shouldn't suck up too much current. Doing some quick calculations and assuming a forward LED voltage of 1.7V: 5V -1.7V = 3.3V/1K = 3.3mA.  So it should light but not much - this is desirable for a power LED. All the values added look like this:
+
+
+Now that all the components are placed and the values set we have to update the symbol references.  Right now the symbol references are unset: they all say _D?_ instead of _D1_.  TinyCAD can automatically set all of the references.  Start by clicking on the _Special->Generate Symbol References_.  This dialog will show up:
+
+
+The default settings are fine. Click on OK and all of the symbol references will be generated and added - no more _D?_ but instead _D1_.  The only thing left now is to save it.  Click on the _Save_ button on the toolbar:
+
+
+And then save it wherever you want (I'll discuss project organization later):
+
+
+And that's it - you've capture your first circuit!
