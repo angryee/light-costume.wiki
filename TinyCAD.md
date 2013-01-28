@@ -218,6 +218,8 @@ Since I've already written up how to create libraries and parts I've provided al
 
 A blank canvas will appear where we can place all of our parts.  Open up the _costume_ library and you'll see all the parts we're going to use:
 
+![libraries](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-27_19-51-31.png)
+
 **1x LM7805_TO-220** - We can't get by without having the 5V regulator.  The TO-220 package can handle 1A of current.  The actual part looks like this:
 
 ![lm7805](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/2013-01-26%2016.12.56.jpg)
@@ -235,4 +237,4 @@ A blank canvas will appear where we can place all of our parts.  Open up the _co
 
 With everything placed on the canvas it should look roughly like this:
 
-![laid out ](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-26_14-54-28.png)
+![circuit laid out](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-27_19-52-23.png)
