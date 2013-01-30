@@ -28,8 +28,10 @@ The project uses the following directory structure:
 
 [/Components/LED_Boards/Layout/CAM/](https://github.com/angryee/light-costume/tree/master/Components/LED_Boards/Layout/CAM) - Location where Gerber files for the LED board layout are stored.  The only layer used in this design is the bottom copper layer.  All LED boards share the same layout.  
 
-The firmware component folder is undergoing changes and will be added soon.
 
-(Don't believe him - he's a lazy liar)
+[/Components/uC_FW/proj/costume_2012.atlsn](https://raw.github.com/angryee/light-costume/master/Components/uC_FW/proj/costume_2012.atsln) The Solution file (I assume this is like a workspace) for Atmel Studio for this project
+
+[/Components/uC_FW/proj/costume_2012.c](https://raw.github.com/angryee/light-costume/master/Components/uC_FW/proj/costume_2012.c) - The only source file so far.  
+
 
          
