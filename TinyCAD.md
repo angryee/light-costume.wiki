@@ -212,7 +212,7 @@ TinyCAD makes it easy to capture schematics quickly.  The schematic I'll show yo
 
 However, I'm also going to add an LED that will light when the 5V source is on. I'll discuss adding that in a minute.
 
-Since I've already written up how to create libraries and parts I've provided all of the parts necessary to generate this schematic in a library on Github.  Just download and add the costume.TCLib library to TinyCAD as per the instructions above.  Next, in TinyCAD click on the _New_ button in the toolbar:
+Since I've already written up how to create libraries and parts I've provided all of the parts necessary to generate this schematic in a [library on Github](https://github.com/angryee/light-costume/blob/master/Libraries/TinyCAD/costume.TCLib?raw=true).  Just download and add the costume.TCLib library to TinyCAD as per the instructions above.  Next, in TinyCAD click on the _New_ button in the toolbar:
 
 ![new schematic](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-26_14-44-58.png)
 
@@ -244,16 +244,23 @@ Now you have to draw the connections between the components as they are in the c
 
 Then, move the cursor to a pin and notice the connection bubble show:
 
+![connection bubble](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-27_20-02-10.png)
+
 Click on the pin and it will start a wire (also called a net) - connect it to the input of the 7805:
 
+![connecting wire](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-27_20-02-25.png)
 
 Then add the rest of the connections.  It will look like this in the end:
 
+![completed connections](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-27_20-03-12.png)
 
 Now I'm going to add power connections. The power connections allow you to connect different nets together by adding the power connection to the net.  The ground symbol is an example - every ground is tied together.  This goes strictly by name - all nets connected to a _GND_ power connection will be considered to be connected for the purposes of the schematic.  Also, they make the schematic look cool.  Click on the _Power_ icon in the toolbar:
 
+![power button](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-27_20-13-19.png)
 
 This brings up the _Power_ dialog where you can choose for power symbols:
+
+![power dialog](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-27_20-13-55.png)
 
 I use the following symbols:
 
@@ -263,25 +270,33 @@ I use the following symbols:
 
 The end result looks like this:
 
+![powered circuit](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-27_20-17-29.png)
+
 The next step is to put values on the capacitors and resistors.  Click on the left-most capacitor - the _Properties_ dialog shows up:
 
+![properties dialog](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-27_20-20-07.png)
 
 Edit the _Value_ field to a value of '.33u' - 33 micro-farads - and set the _Show?_ tag to 'True' so that the value will show up on the schematic - the _Properties_ window looks like this afterwards:
 
+![correct properties](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-27_20-20-51.png)
 
-When the _Value_ field is eset to visible it pops up a bit far away from the capacitor, so I move it:
+When the _Value_ field is set to visible it pops up a bit far away from the capacitor, so I move it:
 
+![moving value](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-27_20-20-59.png)
 
 Then I repeat the process for the other capacitor.  As for the resistor value I just chose a value of 1K.  This will give the LED a few mA of current which should at least light it up but shouldn't suck up too much current. Doing some quick calculations and assuming a forward LED voltage of 1.7V: 5V -1.7V = 3.3V/1K = 3.3mA.  So it should light but not much - this is desirable for a power LED. All the values added look like this:
 
 
 Now that all the components are placed and the values set we have to update the symbol references.  Right now the symbol references are unset: they all say _D?_ instead of _D1_.  TinyCAD can automatically set all of the references.  Start by clicking on the _Special->Generate Symbol References_.  This dialog will show up:
 
+![generate symbol references dialog](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-27_20-33-19.png)
 
 The default settings are fine. Click on OK and all of the symbol references will be generated and added - no more _D?_ but instead _D1_.  The only thing left now is to save it.  Click on the _Save_ button on the toolbar:
 
+![save button](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-27_20-17-29.png)
 
 And then save it wherever you want (I'll discuss project organization later):
 
+![finished circuit](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-27_20-29-25.png)
 
 And that's it - you've capture your first circuit!
