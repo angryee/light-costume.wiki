@@ -12,8 +12,12 @@ The project uses the following directory structure:
 
 [/Components/uC_Board/Schematic/TCad/streetlight.dsn](https://github.com/angryee/light-costume/blob/master/Components/uC_Board/Schematic/TCad/streetlight.dsn) - Schematic for the main board in TinyCAD 2.80.03 format.  The netlist for PCB layout is generated from this schematic.
 
-[/Components/uC_Board/Schematic/PNG/streetlight.PNG](https://github.com/angryee/light-costume/blob/master/Components/uC_Board/Schematic/PNG/streetlight.png) - Graphic version of the above schematic.
-
+The following are PNG versions of the various pages of the schematic:
+* [Power](https://github.com/angryee/light-costume/blob/master/Components/uC_Board/Schematic/PNG/streetlight_power.png)
+* [Microcontroller](https://github.com/angryee/light-costume/blob/master/Components/uC_Board/Schematic/PNG/streetlight_uC.png)
+* [Connector(s)](https://github.com/angryee/light-costume/blob/master/Components/uC_Board/Schematic/PNG/streetlight_connectors.png)
+* [LED Driver](https://github.com/angryee/light-costume/blob/master/Components/uC_Board/Schematic/PNG/streetlight_LED_Driver.png)
+* [Accelerometer](https://github.com/angryee/light-costume/blob/master/Components/uC_Board/Schematic/PNG/streetlight_accelerometer.png)
 
 [/Components/uC_Board/Layout/uc_booard.fpc](https://github.com/angryee/light-costume/blob/master/Components/uC_Board/Layout/uc_booard.fpc) - FreePCB v1.359-formatted layout project file for main board.  Gerbers are generated from this file.
 
@@ -23,7 +27,9 @@ The project uses the following directory structure:
 
 [Components/LED_Boards/](https://github.com/angryee/light-costume/tree/master/Components/LED_Boards) - Location where design files for the LED boards are stored.
 
-[/Components/LED_Boards/Schematic/led_board.dsn](https://github.com/angryee/light-costume/blob/master/Components/LED_Boards/Schematic/led_board.dsn) - TinyCAD 2.80.03-formatted schematic for the LED board.  All LED boards share the same schematic.
+[/Components/LED_Boards/Schematic/TCad/led_board.dsn](https://github.com/angryee/light-costume/blob/master/Components/LED_Boards/Schematic/TCad/led_board.dsn) - TinyCAD 2.80.03-formatted schematic for the LED board.  All LED boards share the same schematic.
+
+[/Components/LED_Boards/Schematic/PNG/led_board.png](https://github.com/angryee/light-costume/blob/master/Components/LED_Boards/Schematic/PNG/led_board.png) - PNG version of the above schematic.
 
 [/Components/LED_Boards/Layout/LED_Board.fpc](https://github.com/angryee/light-costume/blob/master/Components/LED_Boards/Layout/LED_Board.fpc) - FreePCB 1.359-formatted layout project file.  This file is loaded by FreePCB to facilitate editing of the board layout.  FreePCB can generate Gerbers from this file. All LED boards share the same layout project file.
 
