@@ -7,3 +7,9 @@ The tools to create things from scratch are out there - and I'm not talking abou
 In the mean time, to show that I'm not all vaporware, here's a picture of the board that I created:
 
 ![The board itself](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/2012-10-28%2011.51.55.jpg)
+
+And here's links to content already created:
+
+[TinyCAD Schematic Capture Guide](https://github.com/angryee/light-costume/wiki/TinyCAD)
+
+[Project Directory Structure Overview](https://github.com/angryee/light-costume/wiki/Directory-Structure)
