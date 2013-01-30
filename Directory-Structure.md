@@ -10,7 +10,10 @@ The project uses the following directory structure:
 
 [/Components/uC_Board/](https://github.com/angryee/light-costume/tree/master/Components/uC_Board) - Design files for the PCB and electronics making up the main project board containing microcontroller, accelerometer, battery, etc.
 
-[/Components/uC_Board/Schematic/streetlight.dsn](https://github.com/angryee/light-costume/blob/master/Components/uC_Board/Schematic/streetlight.dsn) - Schematic for the main board in TinyCAD 2.80.03 format.  The netlist for PCB layout is generated from this schematic.
+[/Components/uC_Board/Schematic/TCad/streetlight.dsn](https://github.com/angryee/light-costume/blob/master/Components/uC_Board/Schematic/TCad/streetlight.dsn) - Schematic for the main board in TinyCAD 2.80.03 format.  The netlist for PCB layout is generated from this schematic.
+
+[/Components/uC_Board/Schematic/PNG/streetlight.PNG](https://github.com/angryee/light-costume/blob/master/Components/uC_Board/Schematic/PNG/streetlight.png) - Graphic version of the above schematic.
+
 
 [/Components/uC_Board/Layout/uc_booard.fpc](https://github.com/angryee/light-costume/blob/master/Components/uC_Board/Layout/uc_booard.fpc) - FreePCB v1.359-formatted layout project file for main board.  Gerbers are generated from this file.
 
@@ -27,7 +30,6 @@ The project uses the following directory structure:
 [/Components/LED_Boards/Layout/Netlist/led_board.net](https://github.com/angryee/light-costume/blob/master/Components/LED_Boards/Layout/Netlist/led_board.net) - PADS-PCB-formatted netlist.  The netlist is generated from the TinyCAD schematic file and is imported into FreePCB to generate the initial parts and ratsnest for the board layout. All LED boards share the same netlist.
 
 [/Components/LED_Boards/Layout/CAM/](https://github.com/angryee/light-costume/tree/master/Components/LED_Boards/Layout/CAM) - Location where Gerber files for the LED board layout are stored.  The only layer used in this design is the bottom copper layer.  All LED boards share the same layout.  
-
 
 [/Components/uC_FW/proj/costume_2012.atlsn](https://raw.github.com/angryee/light-costume/master/Components/uC_FW/proj/costume_2012.atsln) The Solution file (I assume this is like a workspace) for Atmel Studio for this project
 
