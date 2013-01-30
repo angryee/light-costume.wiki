@@ -19,7 +19,9 @@ The following are PNG versions of the various pages of the schematic:
 * [LED Driver](https://github.com/angryee/light-costume/blob/master/Components/uC_Board/Schematic/PNG/streetlight_LED_Driver.png)
 * [Accelerometer](https://github.com/angryee/light-costume/blob/master/Components/uC_Board/Schematic/PNG/streetlight_accelerometer.png)
 
-[/Components/uC_Board/Layout/uc_booard.fpc](https://github.com/angryee/light-costume/blob/master/Components/uC_Board/Layout/uc_booard.fpc) - FreePCB v1.359-formatted layout project file for main board.  Gerbers are generated from this file.
+[/Components/uC_Board/Layout/FPC/uc_board.fpc](https://github.com/angryee/light-costume/blob/master/Components/uC_Board/Layout/FPC/uc_board.fpc) - FreePCB v1.359-formatted layout project file for main board.  Gerbers are generated from this file.
+
+[/Components/uC_Board/Layout/PNG/](https://github.com/angryee/light-costume/blob/master/Components/uC_Board/Layout/PNG) - Directory containing PNG renderings of the various board layers in the microcontroller board.
 
 [/Components/uC_Board/Layout/Netlist/streetlight.net](https://github.com/angryee/light-costume/blob/master/Components/uC_Board/Layout/Netlist/streetlight.net) - PADS-PCB-formatted netlist of project main board. Imported by FreePCB to help generate layout project file.
 
@@ -31,11 +33,13 @@ The following are PNG versions of the various pages of the schematic:
 
 [/Components/LED_Boards/Schematic/PNG/led_board.png](https://github.com/angryee/light-costume/blob/master/Components/LED_Boards/Schematic/PNG/led_board.png) - PNG version of the above schematic.
 
-[/Components/LED_Boards/Layout/LED_Board.fpc](https://github.com/angryee/light-costume/blob/master/Components/LED_Boards/Layout/LED_Board.fpc) - FreePCB 1.359-formatted layout project file.  This file is loaded by FreePCB to facilitate editing of the board layout.  FreePCB can generate Gerbers from this file. All LED boards share the same layout project file.
+[/Components/LED_Boards/Layout/FPC/LED_Board.fpc](https://github.com/angryee/light-costume/blob/master/Components/LED_Boards/Layout/FPC/LED_Board.fpc) - FreePCB 1.359-formatted layout project file.  This file is loaded by FreePCB to facilitate editing of the board layout.  FreePCB can generate Gerbers from this file. All LED boards share the same layout project file.
 
 [/Components/LED_Boards/Layout/Netlist/led_board.net](https://github.com/angryee/light-costume/blob/master/Components/LED_Boards/Layout/Netlist/led_board.net) - PADS-PCB-formatted netlist.  The netlist is generated from the TinyCAD schematic file and is imported into FreePCB to generate the initial parts and ratsnest for the board layout. All LED boards share the same netlist.
 
 [/Components/LED_Boards/Layout/CAM/](https://github.com/angryee/light-costume/tree/master/Components/LED_Boards/Layout/CAM) - Location where Gerber files for the LED board layout are stored.  The only layer used in this design is the bottom copper layer.  All LED boards share the same layout.  
+
+[/Components/LED_Boards/Layout/PNG/](https://github.com/angryee/light-costume/blob/master/Components/LED_Boards/Layout/PNG/) - Location containing PNG renderings of the various layers of the LED board.
 
 [/Components/uC_FW/proj/costume_2012.atlsn](https://raw.github.com/angryee/light-costume/master/Components/uC_FW/proj/costume_2012.atsln) The Solution file (I assume this is like a workspace) for Atmel Studio for this project
 
