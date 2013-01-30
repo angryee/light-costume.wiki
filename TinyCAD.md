@@ -293,10 +293,10 @@ Now that all the components are placed and the values set we have to update the 
 
 The default settings are fine. Click on OK and all of the symbol references will be generated and added - no more _D?_ but instead _D1_.  The only thing left now is to save it.  Click on the _Save_ button on the toolbar:
 
-![save button](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-27_20-17-29.png)
+![save button](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-27_20-36-03.png)
 
 And then save it wherever you want (I'll discuss project organization later):
 
-![finished circuit](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-27_20-29-25.png)
+![finished circuit](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-27_20-39-25.png)
 
 And that's it - you've capture your first circuit!
