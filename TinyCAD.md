@@ -241,10 +241,11 @@ With everything placed on the canvas it should look roughly like this:
 
 Now you have to draw the connections between the components as they are in the circuit.  Click the _Wire_ button on the toolbar:
 
+![wire button](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-30_09-42-24.png)
 
 Then, move the cursor to a pin and notice the connection bubble show:
 
-![connection bubble](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%20%5D_2013-01-27_20-02-10.png)
+![connection bubble](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5BtCad1%5D_2013-01-30_09-42-24.png)
 
 Click on the pin and it will start a wire (also called a net) - connect it to the input of the 7805:
 
@@ -286,6 +287,7 @@ When the _Value_ field is set to visible it pops up a bit far away from the capa
 
 Then I repeat the process for the other capacitor.  As for the resistor value I just chose a value of 1K.  This will give the LED a few mA of current which should at least light it up but shouldn't suck up too much current. Doing some quick calculations and assuming a forward LED voltage of 1.7V: 5V -1.7V = 3.3V/1K = 3.3mA.  So it should light but not much - this is desirable for a power LED. All the values added look like this:
 
+![all values populated](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/TinyCad%20-%20%5B5V_Regulator.dsn%5D_2013-01-31_19-07-43.png)
 
 Now that all the components are placed and the values set we have to update the symbol references.  Right now the symbol references are unset: they all say _D?_ instead of _D1_.  TinyCAD can automatically set all of the references.  Start by clicking on the _Special->Generate Symbol References_.  This dialog will show up:
 
