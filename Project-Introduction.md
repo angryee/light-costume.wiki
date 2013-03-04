@@ -13,3 +13,5 @@ And here's links to content already created:
 [TinyCAD Schematic Capture Guide](https://github.com/angryee/light-costume/wiki/TinyCAD)
 
 [Project Directory Structure Overview](https://github.com/angryee/light-costume/wiki/Directory-Structure)
+
+[Electronics Overview](https://github.com/angryee/light-costume/wiki/Electronics-Overview)
