@@ -6,3 +6,49 @@ The mobile power source is a 9V battery.  The microcontroller and LEDs are power
 
 Despite all of my justifications this architecture is not a very good one. My main issue with is is that I have too many voltage sources - 9V, 5V and 3.3V.  If you're doing a design for manufacture you don't want all of those extra parts especially if they're unnecessary.  Extra parts means more cost - very bad.  Extra parts also mean more points of failure - more things to go wrong.  This architecture needs to be simplified.  My plan for the next revision of the board is to remove the 5V rail.  Currently it's only powering the microcontroller and LEDs.  The only reason to use 5V to power the microcontroller is to allow higher operating frequencies but that's sort of a moot point - this isn't a very high-performance system so I doubt I need a 20MHz clock.  If I drop the microcontroller down to 3.3V I also don't have to worry about interfacing the accelerometer to it.  Currently the two use incompatible voltages.  It's not a problem for this revision of the board because they interface via A/D converter and there's no control lines going to the accelerometer.  I eventually want to change that in the next revision - use an I2C interface and be able to control the accelerometer from the microcontroller.  By putting both of them on the same supply voltage I eliminate issues from my design.  The LEDs can't really be switched to 3.3V because of the reasons I discussed earlier, but they can be driven from the 9V battery directly if the current limiting resistors are modified to support the new voltage.  
 
+## 5V and 3.3V Sources
+
+I'm going to handle the description of the 5V and 3.3V sources together because they are largely the same in a design decision sense.  The design problem that caused the selection of the two voltage regulators providing the 5V and 3.3V rails was a simple and timeless one: I had 9V but I needed 5V and 3.3V instead.  This problem is easily solved by utilizing voltage regulators to produce the needed voltages from the 9V source.  A voltage regulator produces a specific voltage _actively_.  This means that it utilizes feedback to attempt to keep its output voltage at the specified voltage despite any changes in the output current or input voltage.  There are a great number of 'standard' regulators that I could use that I feel the need to explain the thinking behind this decision.
+
+The inputs into the decision of which voltage regulator to use include the following criteria:
+
+* Output voltage
+* Input voltage
+* Desired current
+* Efficiency/Heat Dissipation
+* Line/Load Regulation
+* Cleanness of the output voltage
+
+Here's a breakdown of why each item in that list is important to the decision of what voltage regulator to use:
+
+### Output Voltage
+
+This one is obvious: what voltage do you need? If you can't answer this question you haven't done enough design yet.  
+
+### Input Voltage
+
+Most voltage regulators have a defined range of voltages they can work from to produce their output voltage.  This range is often smaller than you might think - the LM7805 can only work from an input voltage source of up to 35V.  This seems like a lot but someday you're going to have a circuit you'll try to run off of three car batteries in series (36V) and you won't be able to use the regulator you've been used to. While it's not as likely to cause you issues, definitely keep an eye on the maximum input voltage of a regulator.
+
+### Desired Current
+
+All regulators have a current limit beyond which they will cease to function or destroy themselves with heat.  Most digital applications require surprisingly low amounts of current.  For example, the only device on the 3.3V rail is the accelerometer which under normal conditions uses less than 1mA of current.  That's not a difficult requirement at all.  On the other hand each set of LEDs requires up to 600mA of current to light them.  This uses more than half of the 1A current capacity of the LM7805 which I selected as the 5V source which drives the LEDs.  Typically, current limits can be increased if you use heat dissipation strategies like heatsinks but this doesn't always hold true.  Make sure that you respect the current limits for your regulators.
+
+### Efficiency/Heat Dissipation
+
+Efficiency of a regulator is determined by the equation (Power Out)/(Power In).  Ideally these numbers would be the same and the efficiency of every regulator would be 100%, but in the real world this is not possible.  Higher efficiencies mean less wasted power and also less dissipated heat - all the 'wasted' power has do _something_ doesn't it?  Turns out it heats the air around your regulator.  Unless this is desired behavior you should attempt to use the most efficient regulator you can to minimize power loss and heat dissipation.  If you can't, you may need to utilize any number of heat dissipation strategies such as heatsinks.
+
+### Line/Load Regulation
+
+Line and load regulation are measurements of how well your regulator copes with change.  For example, let's say you're powering a 5V motor that is humming along without a care in the world and is consuming 100mA.  Suddenly, your motor needs a _lot_ of torque (perhaps your robot got stuck in a ditch).  Now the motor goes from consuming a small amount of current to a very large amount (2A) for a short time.  If you have a regulator with poor load regulation it will deliver the current the motor needs but will also drop its output voltage below 5V - perhaps to 3V or so.  This limits the amount of power delivered to your motor among other things and is generally considered undesirable.  A regulator will good load regulation won't display this voltage drop.
+
+Line regulation is a measure of how well the regulator adapts to changes in the input voltage.  Consider a typical voltage divider circuit with a ratio of 1:3.  If I put 3V on the input of the divider I get 1V out.  Some people use voltage dividers instead of voltage regulators - they figure 'Hey, I've got a 9V battery, I need 3.3V, so why not create a resistor divider with a ration of 3.3:9 instead of a fancy regulator IC and save myself some money?'  This is an okay idea until the battery starts to die.  The battery voltage will go from 9V to 8V to 7V and further down until it's all completely empty.  Similarly, the output of the voltage divider will start at 3.3V but then progress down to 3V, then down to 2.6V while the battery empties itself.  The voltage out of the divider is poorly regulated - it can't compensate for changes in the input voltage because it has poor line regulation.  Voltage regulator ICs contain feedback that mitigate changes in the output voltage as a result of changes in the input voltage - this is line regulation.  
+
+As you might expect, some regulators are better than others at both types of regulation.  The regulators that are better are, of course, more expensive as well.
+
+ ### Cleanness of the output
+
+This is a somewhat subjective criteria but a still important one.  Some regulators produce 'dirty' or noisy output as a result of the methods they use to regulate their output voltage.  Noise is very undesirable for many electronic systems - particularly those which rely on sensitive voltage measurements.  Switching regulators, for example, produce a more noisy output than linear regulators because their regulation method employs quickly turning high current loads on and off.  Linear regulators don't use this approach and produce much cleaner outputs.  There are always methods to minimize noise but you should be aware of this issue when selecting a regulator.
+
+
+
+
