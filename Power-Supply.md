@@ -18,7 +18,9 @@ The inputs into the decision of which voltage regulator to use include the follo
 * Desired current
 * Efficiency/Heat Dissipation
 * Line/Load Regulation
+* Voltage precision
 * Cleanness of the output voltage
+* Ease of use
 
 Here's a breakdown of why each item in that list is important to the decision of what voltage regulator to use:
 
@@ -46,6 +48,10 @@ Line regulation is a measure of how well the regulator adapts to changes in the 
 
 As you might expect, some regulators are better than others at both types of regulation.  The regulators that are better are, of course, more expensive as well.
 
+#### Voltage Precision
+
+Your design says that it needs 5V but is 4.95V okay?  How about 4.5V?  While changing load and/or source conditions may affect the output voltage, the native precision of the regulator is important too.  Linear regulators typically use a voltage reference to help generate the output voltage and as with most things higher precision requires more money.  The LM7805, for example, will provide a voltage between 4.8V and 5.2V.  Other linear regulators may be worse.
+
 #### Cleanness of the output
 
 This is a somewhat subjective criteria but a still important one.  Some regulators produce 'dirty' or noisy output as a result of the methods they use to regulate their output voltage.  Noise is very undesirable for many electronic systems - particularly those which rely on sensitive voltage measurements.  Switching regulators, for example, produce a more noisy output than linear regulators because their regulation method employs quickly turning high current loads on and off.  Linear regulators don't use this approach and produce much cleaner outputs.  There are always methods to minimize noise but you should be aware of this issue when selecting a regulator.
@@ -66,20 +72,30 @@ Linear regulators utilize linear elements to regulator voltage.  This is vague b
 
 The main issue with linear regulators compared to switching regulators is that linear regulators have lower efficiency.  This is due to the voltage Vd across the regulator.  The output voltage (VOut) is maintained at the output by the regulator, but the input voltage (VIn) can vary up to the maximum allowed voltage for the regulator.  For example, if I'm using an LM7805 at its maximum operating voltage of 35V and drawing 1A, the voltage Vd across the regulator is 30V and the current through the regulator is 1A.  This means that the regulator is dissipating 30V*1A = 30W and the power being delivered to the load is 5V*1A = 5W.  Iq is much smaller than the load current and isn't really significant in this calculation.  Given these numbers, the efficiency of the regulator is 5W/30W = 1/6 ~16%.  That's not great at all. This can be mitigated by lowering the input voltage (if possible) but linear regulators are limited by the fact that the input current is equal to the output current.  Switching regulators do not have this limitation - they transform power, not voltage.  For them, power in is equal to power out (minus efficiency losses). 
 
-Another facet of linear regulators inefficiency is their quiescent current - Iq.  This is a current that is necessary for the regulator to operate but is not delivered to the load at all.  Thus, if you hook up a regulator with no load it will still draw current - the quiescent current.  S
+Vd (also called dropout voltage) is important for linear regulators for another reason: there is a dropout voltage below which the regulator will not function.  For the LM7805 the minimum dropout voltage is 2V.  Thus, if your input voltage drops below 5V + 2V = 7V then the regulator will stop working.  
+
+Another facet of linear regulators inefficiency is their quiescent current - Iq.  This is a current that is necessary for the regulator to operate but is not delivered to the load at all.  Thus, if you hook up a regulator with no load it will still draw current - the quiescent current.  This is not unique to linear regulators - switching regulators have this issue as well.
 
 #### Switching Regulators
 
-Switching regulators offer several advantages to linear regulators:
+Switching regulators utilize the unique properties of inductors to produce regulated voltages. The voltage across an inductor is dependent on the current flowing through it.  In a switching regulator, current is run through an inductor and then quickly turned off.  This causes the voltage across the inductor to quickly jump and causes it to act as a current source for the rest of the circuit.  The voltage will eventually decay but when that happens you can just start running current through it again to bring it back up.  This continual switching between charge and discharge cycles is controlled to provide a consistent output voltage - a switching voltage regulator.  Switching regulators differ from linear regulators in that current in is not equal to current out.  Instead, power in is (roughly) equal to power out minus efficiency losses.
+
+There are several advantages to using switching regulators as well as several disadvantages.
+
+Switching regulator advantages:
 
 * Input voltage range - Switching regulators can take nearly any input voltage above a certain minimum voltage (determined, essentially, by physics) and produce the output voltage you need.  Switching regulators that _lower_ input voltages are called buck regulators.  Those regulators that have higher output voltage than input voltage are called boost regulators.  You can also have combination buck/boost regulators that can perform both.  These are useful for battery-powered circuits which vary their voltage as the battery drains.
 
-* Efficiency - Switching regulators are power converters, not voltage converters.  They can have efficiencies in the mid 90% region.  This means that despite the input voltage, output voltage or output current very little power is dissipated in the regulator and very little heat is produced.  It also means that more power is saved to be delivered to the load and not wasted.  This is also very important for battery-circuits
+* Efficiency - Switching regulators are power converters, not voltage converters.  They can have efficiencies in the mid 90% region.  This means that despite the input voltage, output voltage or output current very little power is dissipated in the regulator and very little heat is produced.  It also means that more power is saved to be delivered to the load and not wasted.  This is also very important for battery-circuits.
 
 Switching regulator disadvantages:
 
-* Cost - A drop-in switching replacement for the LM7805 (drop-in meaning no additional effort) will cost roughly $8 where the LM7805 itself will cost $.67 or $1.67 if you want to avoid lead.  
+* Cost - A drop-in switching replacement for the LM7805 (drop-in meaning no additional effort) will cost roughly $8 where the LM7805 itself will cost $.67 or $1.67 if you want to avoid lead.
+  
 * Complexity - You could save on cost by only buying the controller and then adding your own external components, but this gets complex.  You tend to have lots of choices and much more room for confusion when doing it this way not to mention extra board and circuit design to perform.
-* Noise - Switching regulators are noisy and disperse this noise throughout your circuit.  There are mitigation strategies of course but these incur more complexity 
+
+* Noise - Switching regulators are noisy and disperse this noise throughout your circuit.  There are mitigation strategies of course but these incur more complexity and are not always effective.  For this reason lab supplies are generally linear regulators.
+
+These are quite a few issues to consider just for the selection of a voltage regulator.  
 
 
