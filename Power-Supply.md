@@ -56,6 +56,10 @@ Your design says that it needs 5V but is 4.95V okay?  How about 4.5V?  While cha
 
 This is a somewhat subjective criteria but a still important one.  Some regulators produce 'dirty' or noisy output as a result of the methods they use to regulate their output voltage.  Noise is very undesirable for many electronic systems - particularly those which rely on sensitive voltage measurements.  Switching regulators, for example, produce a more noisy output than linear regulators because their regulation method employs quickly turning high current loads on and off.  Linear regulators don't use this approach and produce much cleaner outputs.  There are always methods to minimize noise but you should be aware of this issue when selecting a regulator.
 
+#### Ease of Use
+
+Some regulators require external components in their design while some are monolithic.  External components increase the complexity of circuit design and layout.  They also introduce more places for mistakes to be made.  I'm a guy who makes lots of mistakes so I'm afraid of regulators that are difficult to use.
+
 ### Design Decisions
 
 As a circuit designer you have to take into consideration all of the above factors when choosing the voltage regulator you'll use for a circuit.  Obviously some are more important than others: the output voltage and current are typically written in stone for a given application leaving you to determine which of the remaining factors are most important when choosing your regulator. 
@@ -96,6 +100,6 @@ Switching regulator disadvantages:
 
 * Noise - Switching regulators are noisy and disperse this noise throughout your circuit.  There are mitigation strategies of course but these incur more complexity and are not always effective.  For this reason lab supplies are generally linear regulators.
 
-These are quite a few issues to consider just for the selection of a voltage regulator.  
+These are quite a few issues to consider just for the selection of a voltage regulator.  For this project my main concerns were ease of use and meeting the requirements of my system: 5V/3.3V output with 1A current output on the 5V line and 100mA current output on the 3.3V line.  Both of these have to be sourced from a 9V battery.  Efficiency is a concern in this application considering the fact that it's operated from a battery.  However, the efficiency of a linear 5V regulator at load will be roughly 80% which is not too bad efficiency wise.  The extra 15% efficiency or so from a switching regulator isn't worth the extra complexity or cost required for a switching regulator.  Also, regulator noise is a concern in this application because the accelerometer is an analog output device so we need nice clean measurements.  Ease of use is always important.
 
-
+Given all of this my final choice was for the 5V and 3.3V regulators were two linear regulators: the LM7805 for the 5V rail and the MCP1702 for the 3.3V rail.  These are both pretty basic linear regulators - the LM7805 is essentially _the_ go to regulator for 5V rails
