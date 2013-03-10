@@ -10,6 +10,7 @@ Despite all of my justifications this architecture is not a very good one. My ma
 
 I'm going to handle the description of the 5V and 3.3V sources together because they are largely the same in a design decision sense.  The design problem that caused the selection of the two voltage regulators providing the 5V and 3.3V rails was a simple and timeless one: I had 9V but I needed 5V and 3.3V instead.  This problem is easily solved by utilizing voltage regulators to produce the needed voltages from the 9V source.  A voltage regulator produces a specific voltage _actively_.  This means that it utilizes feedback to attempt to keep its output voltage at the specified voltage despite any changes in the output current or input voltage.  There are a great number of 'standard' regulators that I could use that I feel the need to explain the thinking behind this decision.
 
+### Design Considerations
 The inputs into the decision of which voltage regulator to use include the following criteria:
 
 * Output voltage
@@ -21,23 +22,23 @@ The inputs into the decision of which voltage regulator to use include the follo
 
 Here's a breakdown of why each item in that list is important to the decision of what voltage regulator to use:
 
-### Output Voltage
+#### Output Voltage
 
 This one is obvious: what voltage do you need? If you can't answer this question you haven't done enough design yet.  
 
-### Input Voltage
+#### Input Voltage
 
 Most voltage regulators have a defined range of voltages they can work from to produce their output voltage.  This range is often smaller than you might think - the LM7805 can only work from an input voltage source of up to 35V.  This seems like a lot but someday you're going to have a circuit you'll try to run off of three car batteries in series (36V) and you won't be able to use the regulator you've been used to. While it's not as likely to cause you issues, definitely keep an eye on the maximum input voltage of a regulator.
 
-### Desired Current
+#### Desired Current
 
 All regulators have a current limit beyond which they will cease to function or destroy themselves with heat.  Most digital applications require surprisingly low amounts of current.  For example, the only device on the 3.3V rail is the accelerometer which under normal conditions uses less than 1mA of current.  That's not a difficult requirement at all.  On the other hand each set of LEDs requires up to 600mA of current to light them.  This uses more than half of the 1A current capacity of the LM7805 which I selected as the 5V source which drives the LEDs.  Typically, current limits can be increased if you use heat dissipation strategies like heatsinks but this doesn't always hold true.  Make sure that you respect the current limits for your regulators.
 
-### Efficiency/Heat Dissipation
+#### Efficiency/Heat Dissipation
 
 Efficiency of a regulator is determined by the equation (Power Out)/(Power In).  Ideally these numbers would be the same and the efficiency of every regulator would be 100%, but in the real world this is not possible.  Higher efficiencies mean less wasted power and also less dissipated heat - all the 'wasted' power has do _something_ doesn't it?  Turns out it heats the air around your regulator.  Unless this is desired behavior you should attempt to use the most efficient regulator you can to minimize power loss and heat dissipation.  If you can't, you may need to utilize any number of heat dissipation strategies such as heatsinks.
 
-### Line/Load Regulation
+#### Line/Load Regulation
 
 Line and load regulation are measurements of how well your regulator copes with change.  For example, let's say you're powering a 5V motor that is humming along without a care in the world and is consuming 100mA.  Suddenly, your motor needs a _lot_ of torque (perhaps your robot got stuck in a ditch).  Now the motor goes from consuming a small amount of current to a very large amount (2A) for a short time.  If you have a regulator with poor load regulation it will deliver the current the motor needs but will also drop its output voltage below 5V - perhaps to 3V or so.  This limits the amount of power delivered to your motor among other things and is generally considered undesirable.  A regulator will good load regulation won't display this voltage drop.
 
@@ -45,10 +46,24 @@ Line regulation is a measure of how well the regulator adapts to changes in the 
 
 As you might expect, some regulators are better than others at both types of regulation.  The regulators that are better are, of course, more expensive as well.
 
- ### Cleanness of the output
+#### Cleanness of the output
 
 This is a somewhat subjective criteria but a still important one.  Some regulators produce 'dirty' or noisy output as a result of the methods they use to regulate their output voltage.  Noise is very undesirable for many electronic systems - particularly those which rely on sensitive voltage measurements.  Switching regulators, for example, produce a more noisy output than linear regulators because their regulation method employs quickly turning high current loads on and off.  Linear regulators don't use this approach and produce much cleaner outputs.  There are always methods to minimize noise but you should be aware of this issue when selecting a regulator.
 
+### Design Decisions
 
+As a circuit designer you have to take into consideration all of the above factors when choosing the voltage regulator you'll use for a circuit.  Obviously some are more important than others: the output voltage and current are typically written in stone for a given application leaving you to determine which of the remaining factors are most important when choosing your regulator. 
+
+For this design the voltages of 5V and 3.3V were essentially set in stone (despite my admission above that it was a poor choice).  The current required for the 3.3V source is minuscule, but the current needed on the 5V line is roughly 600mA but I should give myself some overhead so I'd prefer something that will deliver 1A. Those two requirements give me a good basis to start.
+
+The first major design decision is whether to choose a linear regulator or a switching regulator.  Below is a quick description of each along with their advantages and disadvantages.
+
+#### Linear Regulators
+
+Linear regulators utilize linear elements to regulator voltage.  This is vague because there are a wide variety of methods and configuration of linear regulators available.  You can learn all about how they work internally by reading the Wikipedia [article](http://en.wikipedia.org/wiki/Linear_regulator) about them.  From a circuits perspective linear regulators generally follow the circuit diagram below:
+
+![Linear regulator analysis](https://raw.github.com/angryee/light-costume/master/Wiki_Resources/Power%20Layout%202.jpg)
+
+The main issue with linear regulators compared to switching regulators is that linear regulators have lower efficiency.  This is due to the voltage Vd across the regulator.  The output voltage (VOut) is maintained at the output by the regulator, but the input voltage (VIn) can vary up to the maximum allowed voltage for the regulator.  For example, if I'm using an LM7805 at its maximum operating voltage of 35V and drawing 1A, the voltage Vd across the regulator is 30V and the current through the regulator is 1A.  This means that the regulator is dissipating 30V*1A = 30W and the power being delivered to the load is 5V*1A = 5W.  Iq is much smaller than the load current and isn't really significant in this calculation.  Given these numbers, the efficiency of the regulator is 5W/30W = 1/6 ~16%.  That's not great at all. This can be mitigated by lowering the input voltage (if possible) but linear regulators are limited by the fact that the input current is equal to the output current.  Switching regulators do not have this limitation - they transform power, not voltage.  For them, power in is equal to power out (minus efficiency losses). Another facet
 
 
